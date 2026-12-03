@@ -816,7 +816,7 @@ footer a:hover{color:var(--white)}
     <div class="stats">
       <div class="stat"><b>2</b><span>Relatórios Power BI em uso na AMBEV</span></div>
       <div class="stat"><b>99 mil</b><span>Pedidos reais analisados (Olist)</span></div>
-      <div class="stat"><b>93</b><span>Testes de dados no dbt (Olist)</span></div>
+      <div class="stat"><b>130</b><span>Testes de dados no dbt (Olist)</span></div>
       <div class="stat"><b>49 s</b><span>Atualização do Book OBZ (antes, mais de 16 min)</span></div>
     </div>
   </div>
@@ -837,7 +837,7 @@ footer a:hover{color:var(--white)}
         </div>
         <p>Sou técnico financeiro e logístico na <b>AMBEV</b>. No dia a dia, consolido e valido dados de múltiplas frentes (cotações e pedidos, controle e reclassificação de custos, orçamento), acompanho KPIs financeiros como o <b>IOH</b> (spend pendente vs. pago) e o <b>Orçamento Base Zero</b>, e conduzo o inventário mensal, o <b>inventário SOX</b> (auditoria) e o controle de devoluções, sempre com atenção à qualidade e à rastreabilidade das informações.</p>
         <p>Foi acompanhando essa operação que identifiquei um gargalo no controle de devoluções e desenvolvi do zero uma solução de <b>Business Intelligence</b>: dashboard em Power BI com mais de <b>30 medidas DAX</b>, que atualiza sozinho a partir de uma planilha no SharePoint, substituiu um report 100% manual e hoje é usado pela gestão. Depois veio o relatório do <b>Book OBZ</b> (Orçamento Base Zero), também em uso. Também uso IA generativa (Claude com MCP) na rotina para acelerar análises.</p>
-        <p>Em paralelo, construo projetos próprios para me aprofundar em <b>análise</b> e <b>engenharia de dados</b>: do pipeline da Olist (dbt, Power BI conferido contra o SQL, modelo de previsão e agente de IA) à coleta em tempo real dos ônibus de BH, passando pelo Pipeline da Copa 2026. Meu objetivo é atuar profissionalmente com dados, unindo a visão técnica ao contexto de negócio que trago da operação.</p>
+        <p>Em paralelo, construo projetos próprios para me aprofundar em <b>análise</b> e <b>engenharia de dados</b>: do pipeline da Olist (dbt, Power BI conferido contra o SQL, modelo de previsão e agente de IA) ao Radar dos Ônibus de BH (PySpark, Airflow e ML) e à previsão auditada do Brasileirão, passando pelo Pipeline da Copa 2026. Meu objetivo é atuar profissionalmente com dados, unindo a visão técnica ao contexto de negócio que trago da operação.</p>
         <div class="flow">
           <span>coleta</span> → <span>modelagem</span> → <span>transformação (dbt)</span> → <span>data warehouse</span> → <span>visualização</span>
         </div>
@@ -906,7 +906,7 @@ footer a:hover{color:var(--white)}
             <p>Quis responder uma pergunta de negócio com o ciclo inteiro de dados: quanto o atraso custa, onde ele se concentra e o que fazer.</p>
             <h4>O que construí</h4>
             <ul>
-              <li>Ingestão em Python e modelagem em <b>dbt</b> (22 models, <b>93 testes</b>), com carga incremental e CI.</li>
+              <li>Ingestão em Python e modelagem em <b>dbt</b> (27 models, <b>130 testes</b>), com carga incremental e CI.</li>
               <li>Análise do atraso por excesso contra o esperado, com um erro meu corrigido em público: a primeira versão culpava o Nordeste e escondia o Rio dentro do Sudeste.</li>
               <li><b>Power BI</b> com RLS e OLS, desenhado em HTML por medidas DAX e conferido contra o SQL em <b>55 casos</b>, e um dashboard no Looker Studio.</li>
               <li>Modelo de previsão de atraso avaliado contra uma régua simples: ordena o risco melhor, mas o alerta não se pagou no teste, e está documentado assim.</li>
@@ -992,38 +992,72 @@ footer a:hover{color:var(--white)}
       </div>
 
       <div class="proj">
-        <span class="badge">Em andamento</span>
-        <div class="tagtop">Python · GTFS-Realtime · zstd</div>
+        <span class="badge live"><span class="pulse-dot"></span>Painel ao vivo</span>
+        <div class="tagtop">Python · PySpark · dbt · Airflow · ML</div>
         <h3>Radar dos Ônibus de BH</h3>
-        <p>Coletor em Python, no ar 24/7, que grava a posição dos ônibus de Belo Horizonte a cada 30 segundos. A pergunta que o projeto vai responder: quanto tempo o passageiro perde com a irregularidade do serviço e onde isso se concentra.</p>
-        <div class="finds-h">Onde está hoje</div>
+        <p>Pipeline sobre a posição dos ônibus de Belo Horizonte, gravada a cada 30 segundos desde 14/09/2026, para responder quanto tempo o passageiro perde com a irregularidade do serviço e onde isso se concentra.</p>
+        <div class="finds-h">O que os dados mostraram</div>
         <ul class="finds">
-          <li><b>51.772</b><span>coletas em 18 dias de auditoria.</span></li>
-          <li><b>99,934%</b><span>de cobertura, com alerta externo se a coleta parar.</span></li>
-          <li><b>0</b><span>arquivos corrompidos, com 36 testes automatizados.</span></li>
+          <li><b>2,9 min</b><span>a mais de espera em dia útil por causa da irregularidade (+50%).</span></li>
+          <li><b>55%</b><span>dessa espera extra está em apenas 20 linhas.</span></li>
+          <li><b>0,8%</b><span>é o que o alerta do modelo pouparia, mesmo ganhando da regra simples (PR-AUC 0,511 contra 0,392). Está documentado assim.</span></li>
         </ul>
         <div class="stack">
-          <span>Python</span><span>GTFS-Realtime</span><span>zstd</span><span>systemd</span><span>pytest</span>
+          <span>Python</span><span>PySpark</span><span>Delta Lake</span><span>dbt</span><span>Airflow</span><span>scikit-learn (básico)</span><span>Streamlit</span><span>Neon</span><span>Docker</span>
         </div>
         <details class="proj-more">
           <summary><span class="arw">▶</span>Ver detalhes</summary>
           <div class="detail">
             <h4>Contexto</h4>
-            <p>O dado não existe até ser coletado: posição de ônibus que não foi gravada não volta. Por isso a primeira entrega é uma coleta que não para.</p>
-            <h4>O que está pronto</h4>
+            <p>O dado não existe até ser coletado: posição de ônibus que não foi gravada não volta. Por isso a primeira entrega foi uma coleta que não para.</p>
+            <h4>O que construí (fases 0 a 6)</h4>
             <ul>
-              <li>Coletor Python 24/7 do feed GTFS-Realtime de BH, a cada 30 segundos, no ar desde 14/09/2026.</li>
-              <li>Compactação horária com <b>zstd</b>, no ar desde 16/09/2026.</li>
-              <li>Alerta externo se a coleta parar.</li>
-              <li><b>36 testes</b> automatizados.</li>
-              <li>Auditoria de 18 dias: <b>51.772 coletas</b>, <b>99,934% de cobertura</b> e <b>0 arquivos corrompidos</b>.</li>
+              <li>Coletor Python 24/7 do feed GTFS-Realtime de BH, a cada 30 segundos, com compactação horária (zstd) e alerta externo. Auditoria de 18 dias: <b>51.772 coletas</b>, <b>99,934% de cobertura</b> e <b>0 arquivos corrompidos</b>.</li>
+              <li>Camada silver em <b>Delta Lake</b> com <b>PySpark</b>: 52 dias e <b>87,6 milhões de posições</b>.</li>
+              <li>Camada gold em <b>dbt</b>: <b>49,4 milhões de headways</b> (o intervalo entre dois ônibus da mesma linha).</li>
+              <li><b>Airflow</b> roda silver e gold a cada hora, com reprocessamento por janela.</li>
+              <li>Modelo que prevê ônibus colados dez paradas antes, avaliado contra uma regra simples.</li>
+              <li>Painel público em <b>Streamlit</b> (dados no Neon), com <b>23.950 números</b> conferidos contra a análise e <b>0 divergências</b>. <b>143 testes</b> automatizados.</li>
             </ul>
-            <h4>Próximas fases</h4>
-            <p>Camada silver em Delta com PySpark, métricas por linha e faixa horária em dbt, análise com recomendação, modelo de previsão (ML) e orquestração com Airflow.</p>
           </div>
         </details>
         <div class="plinks">
+          <a href="https://radar-onibus-bh.streamlit.app/" target="_blank" rel="noopener noreferrer">Painel ↗</a>
           <a href="https://github.com/gustavohenriqq/radar-onibus-bh" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
+        </div>
+      </div>
+
+      <div class="proj">
+        <span class="badge">Fases 0 a 2 prontas</span>
+        <div class="tagtop">Python · dbt · PostgreSQL · Power BI</div>
+        <h3>Brasileirão: previsão auditada</h3>
+        <p>Base da Série A de 2003 a 2026, com 9.484 jogos, para medir a vantagem de jogar em casa e testar uma previsão contra o mercado de apostas.</p>
+        <div class="finds-h">O que os dados mostraram</div>
+        <ul class="finds">
+          <li><b>0,80 → 0,44</b><span>ponto por jogo: a vantagem do mandante sem torcida, uma queda de 45% nos 594 jogos sem público.</span></li>
+          <li><b>0,2023</b><span>de RPS do modelo no teste de 2026 (319 jogos). O mercado fez 0,1960 e a régua simples, 0,2172. Quanto menor, melhor.</span></li>
+          <li><b>Honesto</b><span>o modelo perde para o mercado e ganha da régua, e está documentado assim.</span></li>
+        </ul>
+        <div class="stack">
+          <span>Python</span><span>pandas</span><span>scipy</span><span>dbt</span><span>PostgreSQL</span><span>Docker</span><span>Power BI</span>
+        </div>
+        <details class="proj-more">
+          <summary><span class="arw">▶</span>Ver detalhes</summary>
+          <div class="detail">
+            <h4>O que construí</h4>
+            <ul>
+              <li>Base de <b>9.484 jogos</b> da Série A (2003 a 2026) em Python, dbt e PostgreSQL no Docker.</li>
+              <li>Comparação da vantagem do mandante com e sem torcida.</li>
+              <li>Modelo de previsão testado em 2026 contra o mercado de apostas e uma régua simples, medido por <b>RPS</b> (o erro da previsão; quanto menor, melhor).</li>
+              <li>Painel <b>Power BI</b> gerado por script.</li>
+              <li><b>134 testes</b> no dbt e <b>72 testes</b> em Python.</li>
+            </ul>
+            <h4>Próxima fase</h4>
+            <p>A automação (fase 3) ainda não começou.</p>
+          </div>
+        </details>
+        <div class="plinks">
+          <a href="https://github.com/gustavohenriqq/brasileirao-previsao-auditada" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
         </div>
       </div>
 
